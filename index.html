@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>قیمت لحظه‌ای طلا و سکه | طلا کلانتری - مرجع تخصصی طلا</title>
+    <meta name="description"
+        content="قیمت لحظه‌ای طلا، سکه امامی، ربع سکه، نیم سکه، طلای 18 عیار و انس طلا. بروزرسانی هر ۱ دقیقه - طلا کلانتری، مرجع تخصصی قیمت طلا و سکه در ایران">
+    <meta name="keywords"
+        content="قیمت طلا, قیمت سکه, طلا کلانتری, قیمت لحظه‌ای طلا, سکه امامی, ربع سکه, نیم سکه, طلای ۱۸ عیار, انس طلا, قیمت سکه امروز, قیمت طلا امروز">
+    <meta name="author" content="Soroush Hashemi - طلا کلانتری">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <meta name="googlebot" content="index, follow">
+
+    <meta property="og:title" content="قیمت لحظه‌ای طلا و سکه | طلا کلانتری">
+    <meta property="og:description" content="مرجع تخصصی قیمت لحظه‌ای طلا، سکه و ارزهای دیجیتال - بروزرسانی هر ۱ دقیقه">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="طلا کلانتری">
+    <meta property="og:locale" content="fa_IR">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="قیمت لحظه‌ای طلا و سکه | طلا کلانتری">
+    <meta name="twitter:description" content="مرجع تخصصی قیمت لحظه‌ای طلا، سکه و ارزهای دیجیتال - بروزرسانی هر ۱ دقیقه">
+
+    <title>طلا کلانتری | قیمت لحظه‌ای طلا و سکه</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        @keyframes goldShine {
+            0% {
+                background-position: -200% 0;
+            }
+
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes rotateSlow {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 30px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFD700, #FFA500, #FFD700);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: goldShine 3s linear infinite;
+            display: inline-block;
+        }
+
+        .subtitle {
+            color: #aaa;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        .datetime {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: #FFD700;
+            font-family: monospace;
+        }
+
+        .next-update {
+            margin-top: 10px;
+            font-size: 0.75rem;
+            color: #888;
+        }
+
+        .rate-limit-info {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 15px;
+            padding: 8px 15px;
+            margin: 10px auto;
+            max-width: 280px;
+            text-align: center;
+            font-size: 0.75rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .price-card {
+            background: linear-gradient(135deg, rgba(20, 20, 20, 0.95), rgba(10, 10, 10, 0.95));
+            border-radius: 20px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .price-card:hover::before {
+            left: 100%;
+        }
+
+        .price-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 215, 0, 0.6);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+            padding-bottom: 10px;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            color: #FFD700;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #FFD700;
+        }
+
+        .card-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .card-price {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 10px 0;
+            background: linear-gradient(135deg, #fff, #FFD700);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .card-unit {
+            font-size: 0.8rem;
+            color: #aaa;
+        }
+
+        .change-positive {
+            color: #00ff88;
+            background: rgba(0, 255, 136, 0.1);
+            padding: 4px 8px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+
+        .change-negative {
+            color: #ff4444;
+            background: rgba(255, 68, 68, 0.1);
+            padding: 4px 8px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+
+        .card-date {
+            font-size: 0.7rem;
+            color: #666;
+            margin-top: 10px;
+            text-align: left;
+            direction: ltr;
+        }
+
+        .loader {
+            text-align: center;
+            padding: 50px;
+        }
+
+        .loader i {
+            font-size: 3rem;
+            color: #FFD700;
+            animation: rotateSlow 1s linear infinite;
+        }
+
+        .error-box {
+            text-align: center;
+            padding: 50px;
+            background: rgba(255, 68, 68, 0.1);
+            border-radius: 20px;
+            border: 1px solid #ff4444;
+        }
+
+        .error-box i {
+            font-size: 3rem;
+            color: #ff4444;
+            margin-bottom: 15px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        .footer strong {
+            color: #FFD700;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #FFD700;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .logo {
+                font-size: 2rem;
+            }
+
+            .card-price {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-crown"></i> طلا کلانتری <i class="fas fa-coins"></i>
+            </div>
+            <div class="subtitle">قیمت لحظه‌ای طلا، سکه و انواع ارزها</div>
+            <div class="datetime" id="lastUpdate">
+                <i class="fas fa-clock"></i> در حال بارگیری...
+            </div>
+            <div class="next-update" id="nextUpdate">
+                <i class="fas fa-hourglass-half"></i> بروزرسانی هر ۱ دقیقه
+            </div>
+        </div>
+
+        <div class="cards-grid" id="goldCards">
+            <div class="loader"><i class="fas fa-spinner"></i> بارگیری قیمت طلا و سکه...</div>
+        </div>
+
+        <div class="footer">
+            <i class="fas fa-code"></i> توسعه توسط <strong>Soroush Hashemi</strong><br>
+            <i class="fas fa-database"></i> قیمت‌های لحظه‌ای طلا و سکه | بروزرسانی هر ۱ دقیقه
+        </div>
+    </div>
+
+    <script>
+        const API_KEY = 'B27hzHSErCwNBWcj8rpD3LT3fX2PGbXT';
+        const REFRESH_INTERVAL = 60000;
+
+        const API_URL = `https://api.brsapi.ir/Market/Gold_Currency.php?key=${API_KEY}&section=gold`;
+
+        let refreshTimer = null;
+        let countdownTimer = null;
+
+        const persianNames = {
+            'IR_GOLD_18K': 'طلای ۱۸ عیار',
+            'IR_GOLD_24K': 'طلای ۲۴ عیار',
+            'IR_GOLD_MELTED': 'طلای آب شده',
+            'XAUUSD': 'انس طلا (جهانی)',
+            'IR_COIN_1G': 'سکه یک گرمی',
+            'IR_COIN_QUARTER': 'ربع سکه',
+            'IR_COIN_HALF': 'نیم سکه',
+            'IR_COIN_EMAMI': 'سکه امامی',
+            'IR_COIN_BAHAR': 'سکه بهار آزادی'
+        };
+
+        function getIcon(symbol) {
+            if (symbol.includes('GOLD')) return 'fas fa-gem';
+            if (symbol.includes('COIN')) return 'fas fa-coins';
+            if (symbol === 'XAUUSD') return 'fas fa-globe';
+            return 'fas fa-chart-line';
+        }
+
+        function formatPrice(price, unit) {
+            if (price === undefined || price === null) return 'نامشخص';
+
+            let numPrice = typeof price === 'string' ? parseFloat(price) : price;
+            if (isNaN(numPrice)) return price.toString();
+
+            if (unit === 'ریال') {
+                numPrice = numPrice / 10;
+                unit = 'تومان';
+            }
+
+            return numPrice.toLocaleString('fa-IR');
+        }
+
+        function createCard(item) {
+            const persianName = persianNames[item.symbol] || item.name || item.symbol;
+            const unit = item.unit || 'تومان';
+            const formattedPrice = formatPrice(item.price, unit);
+            const changePercent = parseFloat(item.change_percent) || 0;
+            const changeClass = changePercent >= 0 ? 'change-positive' : 'change-negative';
+            const changeIcon = changePercent >= 0 ? 'fa-arrow-up' : 'fa-arrow-down';
+            const iconClass = getIcon(item.symbol);
+
+            return `
+                <div class="price-card">
+                    <div class="card-header">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <i class="${iconClass}" style="color: #FFD700; font-size: 2rem;"></i>
+                            <span class="card-title">${item.symbol || ''}</span>
+                        </div>
+                    </div>
+                    <div class="card-name">${persianName}</div>
+                    <div class="card-price">
+                        ${formattedPrice}
+                        <span class="card-unit">${unit}</span>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <span class="${changeClass}">
+                            <i class="${changeIcon}"></i> ${Math.abs(changePercent).toFixed(2)}%
+                        </span>
+                    </div>
+                    <div class="card-date">
+                        <i class="fas fa-calendar"></i> ${item.date || ''} ${item.time ? '-' + item.time : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function showLoading() {
+            document.getElementById('goldCards').innerHTML = '<div class="loader"><i class="fas fa-spinner"></i> بارگیری قیمت طلا و سکه...</div>';
+        }
+
+        function showError(message) {
+            document.getElementById('goldCards').innerHTML = `
+                <div class="error-box">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>خطا در دریافت اطلاعات</h3>
+                    <p>${message}</p>
+                    <p style="font-size:0.8rem; margin-top:15px;">لطفاً چند دقیقه دیگر مجدد تلاش کنید</p>
+                </div>
+            `;
+        }
+
+        function renderData(data) {
+            if (data.successful === false) {
+                if (data.code_http === 402) {
+                    showError('نسخه آزمایشی به اتمام رسیده است. لطفاً از طریق پنل کاربری نسبت به تمدید اقدام نمایید.');
+                } else {
+                    showError(data.message_error || 'خطا در دریافت اطلاعات از سرور');
+                }
+                return false;
+            }
+
+            if (data.gold && Array.isArray(data.gold) && data.gold.length > 0) {
+                const cardsHtml = data.gold.map(item => createCard(item)).join('');
+                document.getElementById('goldCards').innerHTML = cardsHtml;
+
+                localStorage.setItem('goldData', JSON.stringify(data));
+                localStorage.setItem('lastFetch', Date.now());
+
+                if (data.date && data.time) {
+                    document.getElementById('lastUpdate').innerHTML = `<i class="fas fa-check-circle"></i> آخرین بروزرسانی: ${data.date} - ${data.time}`;
+                } else {
+                    const now = new Date();
+                    document.getElementById('lastUpdate').innerHTML = `<i class="fas fa-check-circle"></i> آخرین بروزرسانی: ${now.toLocaleString('fa-IR')}`;
+                }
+
+                return true;
+            } else if (data.gold && typeof data.gold === 'object') {
+                const cardsHtml = createCard(data.gold);
+                document.getElementById('goldCards').innerHTML = cardsHtml;
+                return true;
+            } else {
+                showError('داده‌ای برای نمایش وجود ندارد');
+                return false;
+            }
+        }
+
+        function loadFromCache() {
+            const cachedData = localStorage.getItem('goldData');
+            if (cachedData) {
+                try {
+                    const data = JSON.parse(cachedData);
+                    if (data.gold && (data.gold.length > 0 || typeof data.gold === 'object')) {
+                        renderData(data);
+                        const lastFetch = localStorage.getItem('lastFetch');
+                        if (lastFetch) {
+                            const date = new Date(parseInt(lastFetch));
+                            document.getElementById('lastUpdate').innerHTML = `<i class="fas fa-database"></i> داده‌های ذخیره شده - ${date.toLocaleString('fa-IR')}`;
+                        }
+                        return true;
+                    }
+                } catch (e) {
+                    return false;
+                }
+            }
+            return false;
+        }
+
+        async function fetchData() {
+            try {
+                const response = await fetch(API_URL);
+                const data = await response.json();
+                renderData(data);
+                return true;
+            } catch (error) {
+                console.error('خطا:', error);
+                const hasCache = loadFromCache();
+                if (!hasCache) {
+                    showError('خطا در اتصال به سرور. لطفاً اتصال اینترنت خود را بررسی کنید.');
+                } else {
+                    document.getElementById('lastUpdate').innerHTML = '<i class="fas fa-exclamation-triangle"></i> اتصال اینترنت قطع است - نمایش داده‌های قبلی';
+                }
+                return false;
+            }
+        }
+
+        function startCountdown() {
+            if (countdownTimer) clearInterval(countdownTimer);
+
+            let remainingSeconds = REFRESH_INTERVAL / 1000;
+            const nextUpdateEl = document.getElementById('nextUpdate');
+
+            countdownTimer = setInterval(() => {
+                remainingSeconds--;
+                if (remainingSeconds <= 0) {
+                    clearInterval(countdownTimer);
+                    nextUpdateEl.innerHTML = '<i class="fas fa-hourglass-half"></i> در حال بروزرسانی...';
+                } else {
+                    const minutes = Math.floor(remainingSeconds / 60);
+                    const seconds = remainingSeconds % 60;
+                    if (minutes > 0) {
+                        nextUpdateEl.innerHTML = `<i class="fas fa-clock"></i> بروزرسانی بعدی: ${minutes}:${seconds.toString().padStart(2, '0')}`;
+                    } else {
+                        nextUpdateEl.innerHTML = `<i class="fas fa-clock"></i> بروزرسانی بعدی: ${seconds} ثانیه`;
+                    }
+                }
+            }, 1000);
+        }
+
+        function startAutoRefresh() {
+            if (refreshTimer) clearInterval(refreshTimer);
+            refreshTimer = setInterval(() => {
+                fetchData();
+            }, REFRESH_INTERVAL);
+            startCountdown();
+        }
+
+
+        const hasCache = loadFromCache();
+        if (!hasCache) {
+            showLoading();
+        }
+
+        fetchData().then(() => {
+            startAutoRefresh();
+        });
+    </script>
+</body>
+
+</html>
